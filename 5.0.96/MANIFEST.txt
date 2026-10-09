@@ -1,0 +1,6 @@
+VHome-5.0.96-beta-unsigned.hap
+size: 19804274
+sha256: 66303a92a56eda9f2d463aa75a5054172ae3ca63848e2600c0faf26fb2509053
+parts: 5
+merge: cat part.0 part.1 part.2 part.3 part.4 > VHome-5.0.96-beta-unsigned.hap
+note: uploads.github.com 资产通道被网络劫持，故以 5 分片 git blob 归档；cat 合并后校验 sha256
