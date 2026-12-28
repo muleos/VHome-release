@@ -1,0 +1,28 @@
+name: Publish VHome 3.4.68
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v3.4.68.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download HAP
+        run: curl -fL --retry 3 --retry-delay 2 -o VHome-3.4.68-unsigned.hap "https://aka.doubaocdn.com/s/nBrqaN5EES"
+      - name: Verify HAP
+        run: test "$(stat -c%s VHome-3.4.68-unsigned.hap)" -eq 35319947
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v3.4.68 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v3.4.68 VHome-3.4.68-unsigned.hap --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v3.4.68 VHome-3.4.68-unsigned.hap --target "$GITHUB_SHA" --title "VHome 3.4.68" --notes "VHome 鸿蒙侧载版 3.4.68\n\n- 版本：3.4.68 (20261244)\n- 用户主页信息/帖子支持左右滑动切换，切换不闪动，卡片区域右滑可返回信息页\n- 安装包：VHome-3.4.68-unsigned.hap" --repo "$GITHUB_REPOSITORY"
+          fi
